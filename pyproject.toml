@@ -1,3 +1,7 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "auto-buying-stickers-standoff-2"
 version = "0.1.0"
@@ -11,6 +15,9 @@ dependencies = [
     "pyautogui>=0.9.54",
     "pywin32>=306",
 ]
+
+[tool.setuptools]
+py-modules = ["Config", "main"]
 
 [tool.uv]
 environments = ["sys_platform == 'win32'"]

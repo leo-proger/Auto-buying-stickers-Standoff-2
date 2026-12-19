@@ -14,28 +14,10 @@ import Config
 class ImageProcessor:
     """Управляет обработкой изображения"""
 
-    def __init__(self):
-        self.gpu_canny = None
-        if (
-            hasattr(cv2.cuda, "createCannyEdgeDetector")
-            and cv2.cuda.getCudaEnabledDeviceCount() > 0
-        ):
-            self.gpu_canny = cv2.cuda.createCannyEdgeDetector(500, 200)
-
-    def process_edges(self, image: np.ndarray) -> np.ndarray:
-        if self.gpu_canny is None:
-            gray = cv2.cvtColor(image, cv2.COLOR_BGRA2GRAY)
-            return cv2.Canny(gray, 500, 200)
-
-        try:
-            gpu_image = cv2.cuda.GpuMat()
-            gpu_image.upload(image)
-            gpu_image_gray = cv2.cuda.cvtColor(gpu_image, cv2.COLOR_BGRA2GRAY)
-            gpu_edges = self.gpu_canny.detect(gpu_image_gray)
-            return gpu_edges.download()
-        finally:
-            gpu_image.release()
-            gpu_image_gray.release()
+    @staticmethod
+    def process_edges(image: np.ndarray) -> np.ndarray:
+        gray = cv2.cvtColor(image, cv2.COLOR_BGRA2GRAY)
+        return cv2.Canny(gray, 500, 200)
 
 
 class MouseController:

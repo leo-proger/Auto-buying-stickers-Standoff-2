@@ -16,36 +16,36 @@ https://github.com/user-attachments/assets/9b67b882-5149-426a-8515-064c9b2af197
 ## Требования
 
 - Операционная система Windows 10/11 (другие не тестировались)
-- ~15гб свободного дискового пространства на диске C
 - Эмулятор LdPlayer 9 (другие не тестировались)
-- Время и терпение
 
 ## Установка
 
-1. Установите [uv](https://docs.astral.sh/uv/getting-started/installation/).
+1. Установите Python 3.14 для Windows с Python Launcher.
 2. Скачайте или клонируйте репозиторий и откройте его папку в PowerShell.
-3. Выполните `uv sync --locked`. uv подберёт Python 3.14 и установит зависимости в `.venv`.
+3. Создайте окружение и установите проект:
 
-Стандартная сборка OpenCV из PyPI обрабатывает изображение на CPU. Для CUDA нужна
-[сборка OpenCV с поддержкой CUDA](https://github.com/leo-proger/OpenCV-CUDA-installation-in-Russian),
-совместимая с Python 3.14. Удалите стандартную сборку командой
-`uv pip uninstall opencv-python`, установите свою сборку в `.venv` и запускайте
-скрипты через `uv run --no-sync`, чтобы uv не переустановил стандартный OpenCV.
+   ```powershell
+   py -3.14 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install .
+   ```
+
+Команды запуска и настройки выполняйте из этой же папки, где находится `config.json`.
 
 ## Настройка
 
-1. Сначала проверьте, подходят ли вам координаты по умолчанию. Выполните `uv run test_sticker_detection.py` и убедитесь
+1. Сначала проверьте, подходят ли вам координаты по умолчанию. Выполните
+   `.\.venv\Scripts\python.exe test_sticker_detection.py` и убедитесь
    для каждого количества наклеек, что сами наклейки находятся в середине появившегося окна. Вот как в идеале должна
    выглядеть область:
-   1. 1 наклейка: ![1 наклейка](https://github.com/user-attachments/assets/02c8d93b-8435-4d8f-8994-05053f840f79)
-   2. 2 наклейки: ![2 наклейки](https://github.com/user-attachments/assets/b897a537-69a1-49dd-b4ac-711d0715a303)
+    1. 1 наклейка: ![1 наклейка](https://github.com/user-attachments/assets/02c8d93b-8435-4d8f-8994-05053f840f79)
+    2. 2 наклейки: ![2 наклейки](https://github.com/user-attachments/assets/b897a537-69a1-49dd-b4ac-711d0715a303)
 3. Если наклейки находятся не в середине, то запустите все файлы, начинающиеся с "setting_", чтобы настроить все нужные
    координаты под ваше разрешение монитора:
 
    ```powershell
-   uv run setting_buy_button_coordinates.py
-   uv run setting_sticker_area.py
-   uv run setting_update_lots_button_coordinates.py
+   .\.venv\Scripts\python.exe setting_buy_button_coordinates.py
+   .\.venv\Scripts\python.exe setting_sticker_area.py
+   .\.venv\Scripts\python.exe setting_update_lots_button_coordinates.py
    ```
 
 4. В настройках эмулятора выставите: ширина - 1280, высота - 980, dpi - 240
@@ -54,7 +54,7 @@ https://github.com/user-attachments/assets/9b67b882-5149-426a-8515-064c9b2af197
 
 1. Обязательно изучите раздел [настройки](#настройка)
 2. Растяните окно эмулятора на весь экран (кнопка между тире и крестиком)
-3. Выполните `uv run main.py`
+3. Выполните `.\.venv\Scripts\python.exe main.py`
 
 ## Известные баги и ограничения
 
@@ -64,5 +64,6 @@ https://github.com/user-attachments/assets/9b67b882-5149-426a-8515-064c9b2af197
 - Темные наклейки может не заметить
 
 ## Контакты
+
 - Подписывайтесь на канал в тг, там будут обновления ([ссылка](https://t.me/public_standoff2_community))
 - Мой телеграм ([ссылка](https://t.me/leo_proger))

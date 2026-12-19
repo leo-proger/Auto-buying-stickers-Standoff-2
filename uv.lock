@@ -11,7 +11,7 @@ supported-markers = [
 [[package]]
 name = "auto-buying-stickers-standoff-2"
 version = "0.1.0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "keyboard", marker = "sys_platform == 'win32'" },
     { name = "mss", marker = "sys_platform == 'win32'" },

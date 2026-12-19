@@ -3,3 +3,5 @@ secret/
 .venv/
 __pycache__/
 *.py[cod]
+/build/
+/*.egg-info/
