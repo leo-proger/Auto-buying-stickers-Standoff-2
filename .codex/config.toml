@@ -1,0 +1,9 @@
+model = "gpt-6.2-sol"
+model_reasoning_effort = "low"
+
+[mcp_servers.pycharm]
+url = "http://127.0.0.1:64462/stream"
+
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+approvals_reviewer = "auto_review"
