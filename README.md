@@ -20,31 +20,29 @@ https://github.com/user-attachments/assets/9b67b882-5149-426a-8515-064c9b2af197
 
 ## Установка
 
-1. Установите Python версии 3.14 для Windows. При установке **НЕ** забудьте поставить галочку напротив "Add Python to PATH" (в установщике также может называться "Add python.exe to PATH").
-   Оставьте включённым Python Launcher, чтобы команда `py -3.14` была доступна в PowerShell.
-   После установки откройте новое окно PowerShell и проверьте версию командой `py -3.14 --version`.
-2. Скачайте или клонируйте репозиторий и откройте его папку в PowerShell.
-3. Создайте окружение и установите проект:
+1. Установите [Python 3.14 для Windows](https://www.python.org/downloads/windows/). При установке поставьте галочку **Add Python to PATH**.
+2. Распакуйте скачанный архив и откройте папку, где лежит `main.py`. Нажмите на адресную строку Проводника, введите `cmd` и нажмите Enter.
+3. Вставьте в открывшееся окно обе команды и нажмите Enter:
 
-   ```powershell
-   py -3.14 -m venv .venv
-   .\.venv\Scripts\python.exe -m pip install .
+   ```bat
+   python -m venv .venv
+   .venv\Scripts\python.exe -m pip install .
    ```
 
-Команды запуска и настройки выполняйте из этой же папки, где находится `config.json`.
+Команды из следующих разделов вводите в том же окне.
 
 ## Настройка
 
 1. Сначала проверьте, подходят ли вам координаты по умолчанию. Выполните
-   `.\.venv\Scripts\python.exe test_sticker_detection.py` и убедитесь
+   `.venv\Scripts\python.exe test_sticker_detection.py` и убедитесь
    для каждого количества наклеек, что сами наклейки находятся в середине появившегося окна. Вот как в идеале должна
    выглядеть область:
     1. 1 наклейка: ![1 наклейка](https://github.com/user-attachments/assets/02c8d93b-8435-4d8f-8994-05053f840f79)
     2. 2 наклейки: ![2 наклейки](https://github.com/user-attachments/assets/b897a537-69a1-49dd-b4ac-711d0715a303)
 3. Чтобы настроить область поиска наклеек или кнопки, запустите меню настройки:
 
-   ```powershell
-   .\.venv\Scripts\python.exe script_setup.py
+   ```bat
+   .venv\Scripts\python.exe script_setup.py
    ```
 
    Выберите нужный пункт. Рядом с настройками, для которых в `config.json` уже есть координаты,
@@ -57,7 +55,7 @@ https://github.com/user-attachments/assets/9b67b882-5149-426a-8515-064c9b2af197
 
 1. Обязательно изучите раздел [настройки](#настройка)
 2. Растяните окно эмулятора на весь экран (кнопка между тире и крестиком)
-3. Выполните `.\.venv\Scripts\python.exe main.py`
+3. Выполните `.venv\Scripts\python.exe main.py`
 
 ## Известные баги и ограничения
 
