@@ -29,7 +29,7 @@ class MouseController:
     async def buy_lot(self, buy_lot_y: int) -> None:
         """Покупает лот"""
         async with self.mouse_lock:
-            win32api.SetCursorPos((1445, buy_lot_y))
+            win32api.SetCursorPos((Config.LOT_BUY_BUTTON_X, buy_lot_y))
             win32api.mouse_event(win32con.MOUSEEVENTF_LEFTDOWN | win32con.MOUSEEVENTF_LEFTUP, 0, 0)
             win32api.SetCursorPos(Config.BUY_BUTTON_COORDINATES)
             await asyncio.sleep(0.04)
@@ -48,7 +48,7 @@ class ScreenCapture:
     """Управляет захватом изображения"""
 
     def __init__(self):
-        self.sct = mss.mss()
+        self.sct = mss.MSS()
 
     async def capture_screen(self, bbox: Tuple[int, int, int, int]) -> np.ndarray:
         """Захватывает часть экрана по координатам в bbox"""
@@ -82,7 +82,9 @@ class StickerBot:
 
     async def check_lot_edges(self, screen: np.ndarray, sticker_y_pos: int, buy_button_y_pos: int) -> None:
         """Если в области screen имеется определенное количество точек, то, вероятно, это наклейка"""
-        borders = screen[sticker_y_pos + 20:sticker_y_pos + 55, 0:-1]
+        sticker_top = sticker_y_pos + Config.STICKER_ROW_OFFSET
+        sticker_bottom = sticker_top + Config.STICKER_ROW_HEIGHT
+        borders = screen[sticker_top:sticker_bottom, 0:-1]
         edges = self.image_processor.process_edges(borders)
 
         if np.count_nonzero(edges) > Config.BUY_STICKER_THRESHOLD:
@@ -91,12 +93,15 @@ class StickerBot:
     async def process_stickers(self) -> None:
         """Обрабатывает стикеры"""
         bbox = Config.STICKER_BBOX[self.sticker_count]
+        buy_offset = Config.LOT_BUY_BUTTON_Y_OFFSET
+        first_buy_y = 340 if buy_offset is None else bbox[1] + buy_offset
+        sticker_bottom = Config.STICKER_ROW_OFFSET + Config.STICKER_ROW_HEIGHT
 
         while not self.stop_event.is_set():
             screen = await self.screen_capture.capture_screen(bbox)
             tasks = [
-                self.check_lot_edges(screen, y1, y1 + 340)
-                for y1 in range(0, screen.shape[0], 78)
+                self.check_lot_edges(screen, row_y, first_buy_y + row_y)
+                for row_y in range(0, screen.shape[0] - sticker_bottom + 1, Config.LOT_ROW_HEIGHT)
             ]
             await asyncio.gather(*tasks)
 
@@ -110,13 +115,18 @@ class StickerBot:
 
 
 async def main():
-    sticker_count = None
     try:
-        sticker_count = int(input("Введите количество наклеек >>> "))
+        sticker_count = int(input("Введите количество наклеек и нажмите Enter >>> "))
+        if sticker_count not in Config.STICKER_BBOX:
+            raise ValueError
     except ValueError:
-        print("Некорректно введены данные")
+        print("Некорректное количество наклеек")
+        return
 
     bot = StickerBot(sticker_count)
+    for remaining in range(3, 0, -1):
+        print(f"Поиск наклеек начнётся через {remaining}…", flush=True)
+        await asyncio.sleep(1)
     await bot.run()
 
 

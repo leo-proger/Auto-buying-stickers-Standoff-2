@@ -1,39 +1,44 @@
 {
     "BUY_BUTTON_COORDINATES": [
-        955,
-        657
+        963,
+        675
     ],
     "BUY_STICKER_THRESHOLD": 80,
     "STICKER_BBOX": {
         "1": [
-            1184,
-            307,
-            1218,
-            930
+            1242,
+            280,
+            1279,
+            933
         ],
         "2": [
-            1149,
-            307,
-            1182,
-            930
+            1203,
+            280,
+            1240,
+            933
         ],
         "3": [
-            1114,
-            306,
-            1148,
-            930
+            1164,
+            280,
+            1201,
+            933
         ],
         "4": [
-            1084,
-            307,
-            1113,
-            929
+            1125,
+            280,
+            1162,
+            933
         ]
     },
     "UPDATE_LOTS_BUTTON_COORDINATES": [
-        784,
-        280
+        701,
+        255
     ],
     "UPDATE_LOTS_BUTTON_INTERVAL": 5.0,
-    "UPDATE_LOTS_BUTTON_DELAY": 0.001
+    "UPDATE_LOTS_BUTTON_DELAY": 0.001,
+    "LOT_ROW_HEIGHT": 67,
+    "STICKER_ROW_OFFSET": 18,
+    "STICKER_ROW_HEIGHT": 32,
+    "LOT_BUY_BUTTON_X": 1528,
+    "LOT_BUY_BUTTON_Y_OFFSET": 34
 }

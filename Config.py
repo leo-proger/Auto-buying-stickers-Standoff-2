@@ -24,6 +24,13 @@ STICKER_BBOX: Dict[int, Tuple[int, int, int, int]] = {
     int(k): tuple(v) for k, v in config['STICKER_BBOX'].items()
 }
 
+# Геометрия строк списка лотов
+LOT_ROW_HEIGHT: int = config.get('LOT_ROW_HEIGHT', 78)
+STICKER_ROW_OFFSET: int = config.get('STICKER_ROW_OFFSET', 20)
+STICKER_ROW_HEIGHT: int = config.get('STICKER_ROW_HEIGHT', 35)
+LOT_BUY_BUTTON_X: int = config.get('LOT_BUY_BUTTON_X', 1445)
+LOT_BUY_BUTTON_Y_OFFSET: int | None = config.get('LOT_BUY_BUTTON_Y_OFFSET')
+
 # Координаты и настройки кнопки обновления лотов
 UPDATE_LOTS_BUTTON_COORDINATES: Tuple[int, int] = tuple(config['UPDATE_LOTS_BUTTON_COORDINATES'])
 UPDATE_LOTS_BUTTON_INTERVAL: float = config['UPDATE_LOTS_BUTTON_INTERVAL']
