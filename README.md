@@ -20,7 +20,7 @@ https://github.com/user-attachments/assets/9b67b882-5149-426a-8515-064c9b2af197
 
 ## Установка
 
-1. Установите [Python 3.14 для Windows](https://www.python.org/downloads/windows/). При установке поставьте галочку **Add Python to PATH**.
+1. Установите [Python 3.14 для Windows](https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe). При установке поставьте галочку **Add Python to PATH**.
 2. Распакуйте скачанный архив и откройте папку, где лежит `main.py`. Нажмите на адресную строку Проводника, введите `cmd` и нажмите Enter.
 3. Вставьте в открывшееся окно обе команды и нажмите Enter:
 
