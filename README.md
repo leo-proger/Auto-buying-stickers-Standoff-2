@@ -39,14 +39,15 @@ https://github.com/user-attachments/assets/9b67b882-5149-426a-8515-064c9b2af197
    выглядеть область:
     1. 1 наклейка: ![1 наклейка](https://github.com/user-attachments/assets/02c8d93b-8435-4d8f-8994-05053f840f79)
     2. 2 наклейки: ![2 наклейки](https://github.com/user-attachments/assets/b897a537-69a1-49dd-b4ac-711d0715a303)
-3. Если наклейки находятся не в середине, то запустите все файлы, начинающиеся с "setting_", чтобы настроить все нужные
-   координаты под ваше разрешение монитора:
+3. Чтобы настроить область поиска наклеек или кнопки, запустите меню настройки:
 
    ```powershell
-   .\.venv\Scripts\python.exe setting_buy_button_coordinates.py
-   .\.venv\Scripts\python.exe setting_sticker_area.py
-   .\.venv\Scripts\python.exe setting_update_lots_button_coordinates.py
+   .\.venv\Scripts\python.exe script_setup.py
    ```
+
+   Выберите нужный пункт. Рядом с настройками, для которых в `config.json` уже есть координаты,
+   появится пометка «(Настроено)». Область поиска отмечается в главном меню после настройки
+   всех четырёх вариантов количества наклеек.
 
 4. В настройках эмулятора выставите: ширина - 1280, высота - 980, dpi - 240
 
