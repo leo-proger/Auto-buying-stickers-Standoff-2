@@ -15,13 +15,18 @@ class ImageProcessor:
     """Управляет обработкой изображения"""
 
     def __init__(self):
-        # Можно отрегулировать числа, если случайно покупается лот
-        self.gpu_canny = cv2.cuda.createCannyEdgeDetector(500, 200)
-        self.gpu_borders = cv2.cuda.GpuMat()
-        self.gpu_borders_gray = cv2.cuda.GpuMat()
+        self.gpu_canny = None
+        if (
+            hasattr(cv2.cuda, "createCannyEdgeDetector")
+            and cv2.cuda.getCudaEnabledDeviceCount() > 0
+        ):
+            self.gpu_canny = cv2.cuda.createCannyEdgeDetector(500, 200)
 
     def process_edges(self, image: np.ndarray) -> np.ndarray:
-        """Обрабатывает контуры изображения, используя GPU"""
+        if self.gpu_canny is None:
+            gray = cv2.cvtColor(image, cv2.COLOR_BGRA2GRAY)
+            return cv2.Canny(gray, 500, 200)
+
         try:
             gpu_image = cv2.cuda.GpuMat()
             gpu_image.upload(image)
